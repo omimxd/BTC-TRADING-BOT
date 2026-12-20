@@ -55,7 +55,7 @@ const chartData: Record<Timeframe, ChartPoint[]> = {
 }
 
 const chartConfig = {
-  price: { label: "BTC price", color: "var(--chart-1)" },
+  price: { label: "BTC price", color: "var(--accent)" },
 } satisfies ChartConfig
 
 const indicators = [
@@ -175,15 +175,15 @@ export function MarketDashboard() {
                   <AreaChart data={data} margin={{ top: 12, right: 10, left: 0, bottom: 0 }}>
                     <defs>
                       <linearGradient id="priceFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.2} />
-                        <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0} />
+                        <stop offset="0%" stopColor="var(--accent)" stopOpacity={0.2} />
+                        <stop offset="100%" stopColor="var(--accent)" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 5" />
                     <XAxis dataKey="time" axisLine={false} tickLine={false} tickMargin={12} minTickGap={28} />
                     <YAxis domain={["dataMin - 100", "dataMax + 100"]} orientation="right" axisLine={false} tickLine={false} tickMargin={8} width={70} tickFormatter={(value: number) => `$${(value / 1000).toFixed(1)}k`} />
                     <Tooltip contentStyle={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 10, color: "var(--foreground)" }} formatter={(value) => [`$${Number(value).toLocaleString()}`, "BTC / USD"]} />
-                    <Area type="monotone" dataKey="price" stroke="var(--color-price)" strokeWidth={2.5} fill="url(#priceFill)" activeDot={{ r: 4, fill: "var(--chart-1)", stroke: "var(--background)", strokeWidth: 2 }} />
+                    <Area type="monotone" dataKey="price" stroke="var(--color-price)" strokeWidth={2.5} fill="url(#priceFill)" activeDot={{ r: 4, fill: "var(--accent)", stroke: "var(--background)", strokeWidth: 2 }} />
                   </AreaChart>
                 </ChartContainer>
               </div>
