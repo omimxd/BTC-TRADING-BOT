@@ -40,6 +40,7 @@
   --foreground: #edf2f3;
   --muted-foreground: #91a1a9;
   --accent: #f2a900;
+  --negative: #ff7a6b;
   --border: rgb(237 242 243 / 10%);
   --card: #11191e;
 }
@@ -111,6 +112,9 @@ h1 { margin-bottom: 5px; font-size: clamp(25px, 2.4vw, 31px); font-weight: 620; 
 .demo-label { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; color: var(--accent); font-size: 9px; font-weight: 750; letter-spacing: 1px; }
 .demo-label .status-dot { width: 5px; height: 5px; }
 .demo-banner button { margin-left: auto; border: 0; background: transparent; color: var(--muted-foreground); font-size: 19px; line-height: 1; cursor: pointer; }
+.demo-banner.is-error { border-color: rgb(255 122 107 / 25%); background: rgb(255 122 107 / 6%); }
+.demo-banner.is-error .demo-label { color: var(--negative); }
+.demo-banner.is-error .status-dot { background: var(--negative); box-shadow: 0 0 0 3px rgb(255 122 107 / 12%); }
 .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
 .metric-card, .panel { border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
 .metric-card { min-height: 117px; padding: 15px 17px 13px; }
@@ -122,6 +126,8 @@ h1 { margin-bottom: 5px; font-size: clamp(25px, 2.4vw, 31px); font-weight: 620; 
 .metric-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; color: var(--muted-foreground); font-size: 10px; }
 .change-positive { display: inline-flex; align-items: center; gap: 3px; color: var(--accent); font-size: 10px; font-weight: 600; }
 .change-positive svg { width: 13px; height: 13px; }
+.change-negative { display: inline-flex; align-items: center; gap: 3px; color: var(--negative); font-size: 10px; font-weight: 600; }
+.change-negative svg { width: 13px; height: 13px; }
 .range-value { display: flex; align-items: center; gap: 7px; margin-top: 16px; font: 500 15px var(--font-mono), monospace; letter-spacing: -0.5px; }
 .range-separator { color: var(--muted-foreground); font-size: 11px; }
 .range-track, .confidence-track, .indicator-meter { overflow: hidden; height: 4px; border-radius: 9px; background: rgb(237 242 243 / 10%); }
@@ -157,6 +163,14 @@ h1 { margin-bottom: 5px; font-size: clamp(25px, 2.4vw, 31px); font-weight: 620; 
 .signal-icon svg { width: 20px; height: 20px; }
 .signal-callout > div:nth-child(2) { display: flex; flex-direction: column; gap: 2px; }
 .signal-direction { color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: 0.7px; }
+.signal-callout.is-down .signal-icon { border-color: rgb(255 122 107 / 24%); background: rgb(255 122 107 / 10%); color: var(--negative); }
+.signal-callout.is-down .signal-direction { color: var(--negative); }
+.signal-callout.is-down + .confidence-track span { background: var(--negative); }
+.signal-callout.is-neutral .signal-icon { border-color: var(--border); background: var(--surface); color: var(--muted-foreground); }
+.signal-callout.is-neutral .signal-direction { color: var(--muted-foreground); }
+.signal-callout.is-neutral + .confidence-track span { background: var(--muted-foreground); }
+.chart-empty { display: grid; min-height: 16rem; place-items: center; color: var(--muted-foreground); font-size: 10px; }
+.panel-empty { padding: 24px 0; color: var(--muted-foreground); font-size: 10px; }
 .signal-callout strong { font-size: 13px; font-weight: 560; }
 .signal-confidence { margin-left: auto; font: 550 25px var(--font-mono), monospace; letter-spacing: -1px; }
 .signal-confidence span { color: var(--muted-foreground); font-size: 12px; }
@@ -192,6 +206,7 @@ h1 { margin-bottom: 5px; font-size: clamp(25px, 2.4vw, 31px); font-weight: 620; 
 .activity-mark { display: grid; width: 26px; height: 26px; flex: 0 0 auto; place-items: center; border: 1px solid rgb(242 169 0 / 21%); border-radius: 8px; background: rgb(242 169 0 / 8%); color: var(--accent); }
 .activity-mark svg { width: 14px; height: 14px; }
 .activity-mark-neutral { background: var(--surface); border-color: var(--border); color: var(--muted-foreground); }
+.activity-mark-down { border-color: rgb(255 122 107 / 21%); background: rgb(255 122 107 / 8%); color: var(--negative); }
 .activity-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
 .activity-copy strong { overflow: hidden; font-size: 10px; font-weight: 560; text-overflow: ellipsis; white-space: nowrap; }
 .activity-copy span { overflow: hidden; color: var(--muted-foreground); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
@@ -262,7 +277,9 @@ h1 { margin-bottom: 5px; font-size: clamp(25px, 2.4vw, 31px); font-weight: 620; 
   .chart-wrap { margin-top: 15px; }
   .chart-wrap .recharts-responsive-container { min-height: 220px; }
   .chart-footer { gap: 6px; font-size: 8px; }
-  .signal-panel { padding: 17px 14px 13px; column-gap: 9px; }
+  .lower-grid { grid-template-columns: minmax(0, 1fr); }
+  .signal-panel { display: block; padding: 17px 14px 13px; column-gap: 9px; }
+  .signal-details { margin-top: 14px; }
   .signal-details > div { font-size: 9px; }
   .signal-details strong { font-size: 9px; }
   .indicators-panel, .activity-panel { padding: 15px 12px 0; }
