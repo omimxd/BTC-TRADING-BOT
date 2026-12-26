@@ -7,8 +7,8 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'Signal — Bitcoin Market Overview',
-  description: 'A practice-mode Bitcoin dashboard for exploring short-term technical analysis and illustrative market signals.',
+  title: 'Signal — Live Bitcoin Market Overview',
+  description: 'Live Bitcoin spot market data from Coinbase Exchange with 24-hour stats, technical indicators, and momentum signals.',
   generator: 'v0.app',
   icons: {
     icon: [
