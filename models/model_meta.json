@@ -1,0 +1,394 @@
+{
+  "version": "xgb_v1",
+  "objective": "multi:softprob",
+  "createdAt": "2026-12-31T18:16:24.142662+00:00",
+  "features": [
+    "ret_1",
+    "ret_3",
+    "ret_6",
+    "ret_12",
+    "ret_24",
+    "ret_48",
+    "ema13_dist",
+    "ema34_dist",
+    "ema200_dist",
+    "ema13_34",
+    "ema34_200",
+    "rsi",
+    "rsi_slope",
+    "macd_hist_atr",
+    "macd_hist_chg",
+    "atr_pct",
+    "atr_ratio",
+    "rvol",
+    "vol_z",
+    "range_pos",
+    "body",
+    "vwap24_dist",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "above_ema200"
+  ],
+  "classes": [
+    "down",
+    "flat",
+    "up"
+  ],
+  "horizonBars": 48,
+  "horizonLabel": "48h direction, \u00b11.0 ATR barrier",
+  "timeframe": "1h",
+  "temperature": 1.143678,
+  "bestIteration": 65,
+  "nEstimators": 900,
+  "numBoostedRounds": 126,
+  "numFeatures": 27,
+  "splits": {
+    "train": {
+      "from": 1635390000,
+      "to": 1749423600,
+      "rows": 31674
+    },
+    "validation": {
+      "from": 1749600000,
+      "to": 1773914400,
+      "rows": 6750
+    },
+    "test": {
+      "from": 1774090800,
+      "to": 1798567200,
+      "rows": 6798
+    }
+  },
+  "validation": {
+    "accuracy": 0.4212,
+    "macroF1": 0.3578,
+    "logLoss": 1.0573,
+    "brier": 0.6416,
+    "ece": 0.0095,
+    "confusion": [
+      [
+        1127,
+        73,
+        1619
+      ],
+      [
+        488,
+        139,
+        776
+      ],
+      [
+        801,
+        150,
+        1577
+      ]
+    ],
+    "calibration": [
+      {
+        "bin": "0.3-0.4",
+        "count": 2201,
+        "avgConfidence": 0.379,
+        "accuracy": 0.3889
+      },
+      {
+        "bin": "0.4-0.5",
+        "count": 4136,
+        "avgConfidence": 0.4368,
+        "accuracy": 0.434
+      },
+      {
+        "bin": "0.5-0.6",
+        "count": 405,
+        "avgConfidence": 0.5322,
+        "accuracy": 0.4593
+      },
+      {
+        "bin": "0.6-0.7",
+        "count": 8,
+        "avgConfidence": 0.6105,
+        "accuracy": 0.75
+      }
+    ],
+    "directionalEdge": [
+      {
+        "threshold": 0.35,
+        "signals": 6314,
+        "signalRate": 0.9354,
+        "hitRate": 0.5279,
+        "avgForwardReturnPct": -0.2907,
+        "avgDirectionalReturnPct": 0.0626
+      },
+      {
+        "threshold": 0.4,
+        "signals": 4368,
+        "signalRate": 0.6471,
+        "hitRate": 0.5337,
+        "avgForwardReturnPct": -0.1412,
+        "avgDirectionalReturnPct": 0.0518
+      },
+      {
+        "threshold": 0.45,
+        "signals": 1684,
+        "signalRate": 0.2495,
+        "hitRate": 0.5059,
+        "avgForwardReturnPct": -0.2373,
+        "avgDirectionalReturnPct": -0.313
+      },
+      {
+        "threshold": 0.5,
+        "signals": 407,
+        "signalRate": 0.0603,
+        "hitRate": 0.5504,
+        "avgForwardReturnPct": 0.1709,
+        "avgDirectionalReturnPct": -0.1449
+      }
+    ]
+  },
+  "test": {
+    "accuracy": 0.4497,
+    "macroF1": 0.3843,
+    "logLoss": 1.029,
+    "brier": 0.6245,
+    "ece": 0.024,
+    "confusion": [
+      [
+        1170,
+        135,
+        1564
+      ],
+      [
+        399,
+        159,
+        709
+      ],
+      [
+        789,
+        145,
+        1728
+      ]
+    ],
+    "calibration": [
+      {
+        "bin": "0.3-0.4",
+        "count": 2198,
+        "avgConfidence": 0.3779,
+        "accuracy": 0.4067
+      },
+      {
+        "bin": "0.4-0.5",
+        "count": 4086,
+        "avgConfidence": 0.4366,
+        "accuracy": 0.4542
+      },
+      {
+        "bin": "0.5-0.6",
+        "count": 483,
+        "avgConfidence": 0.5391,
+        "accuracy": 0.5735
+      },
+      {
+        "bin": "0.6-0.7",
+        "count": 31,
+        "avgConfidence": 0.6157,
+        "accuracy": 0.9677
+      }
+    ],
+    "directionalEdge": [
+      {
+        "threshold": 0.35,
+        "signals": 6264,
+        "signalRate": 0.9214,
+        "hitRate": 0.5471,
+        "avgForwardReturnPct": -0.1379,
+        "avgDirectionalReturnPct": 0.3452
+      },
+      {
+        "threshold": 0.4,
+        "signals": 4412,
+        "signalRate": 0.649,
+        "hitRate": 0.5499,
+        "avgForwardReturnPct": -0.0835,
+        "avgDirectionalReturnPct": 0.4081
+      },
+      {
+        "threshold": 0.45,
+        "signals": 1601,
+        "signalRate": 0.2355,
+        "hitRate": 0.5509,
+        "avgForwardReturnPct": 0.3088,
+        "avgDirectionalReturnPct": 0.4645
+      },
+      {
+        "threshold": 0.5,
+        "signals": 486,
+        "signalRate": 0.0715,
+        "hitRate": 0.677,
+        "avgForwardReturnPct": 1.1247,
+        "avgDirectionalReturnPct": 1.3153
+      }
+    ]
+  },
+  "testUncalibrated": {
+    "logLoss": 1.026,
+    "accuracy": 0.4497
+  },
+  "baseline": {
+    "majorityClass": 2,
+    "majorityAccuracy": 0.422,
+    "trainClassBalance": [
+      11848,
+      7101,
+      12725
+    ],
+    "valClassBalance": [
+      2819,
+      1403,
+      2528
+    ],
+    "testClassBalance": [
+      2869,
+      1267,
+      2662
+    ]
+  },
+  "importance": [
+    {
+      "feature": "dow_sin",
+      "gain": 24.72,
+      "splits": 363
+    },
+    {
+      "feature": "dow_cos",
+      "gain": 18.43,
+      "splits": 225
+    },
+    {
+      "feature": "above_ema200",
+      "gain": 16.82,
+      "splits": 6
+    },
+    {
+      "feature": "ema200_dist",
+      "gain": 15.55,
+      "splits": 485
+    },
+    {
+      "feature": "ema13_34",
+      "gain": 14.89,
+      "splits": 352
+    },
+    {
+      "feature": "ema34_200",
+      "gain": 14.56,
+      "splits": 936
+    },
+    {
+      "feature": "atr_pct",
+      "gain": 13.5,
+      "splits": 598
+    },
+    {
+      "feature": "hour_sin",
+      "gain": 12.56,
+      "splits": 97
+    },
+    {
+      "feature": "atr_ratio",
+      "gain": 11.94,
+      "splits": 466
+    },
+    {
+      "feature": "ret_48",
+      "gain": 11.17,
+      "splits": 443
+    },
+    {
+      "feature": "ema34_dist",
+      "gain": 11.01,
+      "splits": 113
+    },
+    {
+      "feature": "ema13_dist",
+      "gain": 9.95,
+      "splits": 71
+    },
+    {
+      "feature": "ret_24",
+      "gain": 9.94,
+      "splits": 255
+    },
+    {
+      "feature": "macd_hist_atr",
+      "gain": 9.89,
+      "splits": 197
+    },
+    {
+      "feature": "rsi",
+      "gain": 9.67,
+      "splits": 157
+    },
+    {
+      "feature": "vwap24_dist",
+      "gain": 8.61,
+      "splits": 131
+    },
+    {
+      "feature": "ret_12",
+      "gain": 7.23,
+      "splits": 35
+    },
+    {
+      "feature": "rvol",
+      "gain": 7.19,
+      "splits": 106
+    },
+    {
+      "feature": "ret_6",
+      "gain": 6.56,
+      "splits": 51
+    },
+    {
+      "feature": "vol_z",
+      "gain": 6.53,
+      "splits": 49
+    },
+    {
+      "feature": "range_pos",
+      "gain": 5.85,
+      "splits": 27
+    },
+    {
+      "feature": "macd_hist_chg",
+      "gain": 5.2,
+      "splits": 58
+    },
+    {
+      "feature": "hour_cos",
+      "gain": 4.92,
+      "splits": 18
+    },
+    {
+      "feature": "ret_3",
+      "gain": 4.39,
+      "splits": 22
+    },
+    {
+      "feature": "ret_1",
+      "gain": 4.11,
+      "splits": 19
+    },
+    {
+      "feature": "rsi_slope",
+      "gain": 3.94,
+      "splits": 23
+    },
+    {
+      "feature": "body",
+      "gain": 3.29,
+      "splits": 21
+    }
+  ],
+  "modelFile": "models/xgb_v1.json",
+  "oosFile": "models/oos_predictions.json"
+}
