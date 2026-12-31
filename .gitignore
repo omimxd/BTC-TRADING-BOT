@@ -25,3 +25,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# quant engine local data (regenerate with the ingest / dataset scripts)
+/data/*.db
+/data/*.db-*
+/data/dataset.csv

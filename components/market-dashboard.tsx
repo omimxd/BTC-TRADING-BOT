@@ -190,6 +190,7 @@ export function MarketDashboard() {
           <a className="nav-item nav-item-active" href="#overview"><Activity aria-hidden="true" /> Overview</a>
           <a className="nav-item" href="#signals"><Radio aria-hidden="true" /> Signals <span className="nav-count">{data?.activity.length ?? "–"}</span></a>
           <a className="nav-item" href="#indicators"><Layers3 aria-hidden="true" /> Indicators</a>
+          <a className="nav-item" href="/terminal"><Cpu aria-hidden="true" /> Quant terminal</a>
         </nav>
         <div className="side-spacer" />
         <div className="sidebar-note">
