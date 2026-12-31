@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { refreshIfStale } from "@/lib/quant/freshness"
 import { readPaperState, tickPaper } from "@/lib/quant/paper"
 
 export const runtime = "nodejs"
@@ -15,6 +16,7 @@ export async function GET() {
 
 export async function POST() {
   try {
+    await refreshIfStale()
     const result = await tickPaper()
     return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } })
   } catch (error) {

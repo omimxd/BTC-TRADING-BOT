@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { refreshIfStale } from "@/lib/quant/freshness"
 import { getLatestPrediction, getModelMeta } from "@/lib/quant/model"
 
 export const runtime = "nodejs"
@@ -6,6 +7,7 @@ export const dynamic = "force-dynamic"
 
 export async function GET() {
   try {
+    await refreshIfStale()
     const prediction = getLatestPrediction()
     const meta = getModelMeta()
     return NextResponse.json(

@@ -6,6 +6,7 @@ import {
   saveBacktestReport,
   type BacktestConfig,
 } from "@/lib/quant/backtest"
+import { refreshIfStale } from "@/lib/quant/freshness"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -40,6 +41,7 @@ function parseConfig(body: unknown): Partial<BacktestConfig> {
 
 export async function GET() {
   try {
+    await refreshIfStale()
     const saved = getSavedBacktestReport()
     if (saved) return NextResponse.json(saved, { headers: { "Cache-Control": "no-store" } })
     const report = runBacktests()
@@ -60,6 +62,7 @@ export async function POST(request: Request) {
       body = null
     }
     const overrides = parseConfig(body)
+    await refreshIfStale()
     void DEFAULT_BACKTEST_CONFIG
     const report = runBacktests(overrides)
     saveBacktestReport(report)

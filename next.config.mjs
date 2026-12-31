@@ -8,7 +8,7 @@ const nextConfig = {
   },
   serverExternalPackages: ["better-sqlite3"],
   outputFileTracingIncludes: {
-    "/api/**/*": ["./models/**/*"],
+    "/api/**/*": ["./models/**/*", "./data/seed/**/*"],
   },
   async headers() {
     return [

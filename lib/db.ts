@@ -1,6 +1,7 @@
 import Database from "better-sqlite3"
 import fs from "node:fs"
 import path from "node:path"
+import { seedDatabaseIfEmpty } from "./quant/seed"
 
 const DB_PATH =
   process.env.QUANT_DB_PATH ??
@@ -18,6 +19,7 @@ export function getDb(): Database.Database {
   db.pragma("busy_timeout = 5000")
   db.pragma("synchronous = NORMAL")
   initSchema(db)
+  seedDatabaseIfEmpty(db)
   g.__quantDb = db
   return db
 }
